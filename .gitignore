@@ -73,3 +73,5 @@ htmlcov/
 # Temporary files
 tmp/
 temp/
+
+!document.pdf
