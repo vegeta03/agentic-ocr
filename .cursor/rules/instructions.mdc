@@ -1,0 +1,20 @@
+---
+alwaysApply: true
+---
+
+# Always and Strictly Follow the below principles when programming and coding
+
+- (CRITICAL INSTRUCTION) Never create/write large, multi-responsibility file(s) instead refactor them into focused modules.
+- (CRITICAL INSTRUCTION) Always use `uv` for Python like `uv run python <file>` to run Python code etc.
+- (CRITICAL INSTRUCTION) DO NOT Over-Engineer: Avoid adding unnecessary complexity or features that are not required. Always write the production-quality, simple and minimal code that meets the requirements.
+- (CRITICAL INSTRUCTION) Regardless of the programming language, if possible always explicitly follow strict typing and type hints.
+- (CRITICAL INSTRUCTION) DRY (Don't Repeat Yourself): Avoid code duplication by abstracting common functionality.
+- DO NOT use Object-Oriented Programming (OOP) concepts unless absolutely necessary or existing code is already using OOP. And, prefer declarative and pipeline programming styles.
+- DO NOT use any external libraries or frameworks unless absolutely necessary.
+- Modularity: Write code in small, reusable modules or functions.
+- Clarity: Ensure code is easy to read and understand.
+- Separation of Concerns: Keep different aspects of the codebase separate to improve maintainability.
+- KISS (Keep It Simple, Stupid): Keep the code as simple as possible.
+- YAGNI (You Aren't Gonna Need It): Do not add functionality until it is necessary.
+- Use meaningful variable and function names that clearly describe their purpose.
+- Write comments where necessary to explain complex logic or decisions.

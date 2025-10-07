@@ -1,0 +1,88 @@
+version: '3.8'
+
+services:
+  agentic-ocr:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: agentic-ocr
+    volumes:
+      # Mount input/output directories
+      - ./data/input:/app/data/input
+      - ./data/output:/app/data/output
+      - ./data/temp:/app/data/temp
+      # Mount models directory (persistent)
+      - ./models:/app/models
+      # Mount logs
+      - ./logs:/app/logs
+    environment:
+      # Model configuration
+      - MODEL_PATH=/app/models/ibm-granite-docling-258M-f16.gguf
+      - LLAMAFILE_PORT=8080
+      - LLAMAFILE_THREADS=16
+      # Processing configuration
+      - MAX_WORKERS=8
+      - BATCH_SIZE=4
+      - ENABLE_GPU=false
+      # Paths
+      - INPUT_DIR=/app/data/input
+      - OUTPUT_DIR=/app/data/output
+      - TEMP_DIR=/app/data/temp
+      # Quality settings
+      - DPI=300
+      - IMAGE_FORMAT=png
+      # Performance
+      - MEMORY_LIMIT_GB=60
+      - CPU_CORES=16
+    # Resource limits (adjust based on your system)
+    deploy:
+      resources:
+        limits:
+          cpus: '16'
+          memory: 60G
+        reservations:
+          cpus: '8'
+          memory: 32G
+    # Keep container running for interactive use
+    stdin_open: true
+    tty: true
+    # Network mode
+    network_mode: bridge
+    # Command (override as needed)
+    command: ["python", "-m", "src.cli", "batch", "/app/data/input"]
+
+  # Optional: Llamafile server as separate service
+  llamafile-server:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: llamafile-server
+    volumes:
+      - ./models:/app/models
+    environment:
+      - MODEL_PATH=/app/models/ibm-granite-docling-258M-f16.gguf
+      - LLAMAFILE_PORT=8080
+      - LLAMAFILE_THREADS=16
+    ports:
+      - "8080:8080"
+    deploy:
+      resources:
+        limits:
+          cpus: '8'
+          memory: 32G
+        reservations:
+          cpus: '4'
+          memory: 16G
+    command: ["python", "-m", "src.cli", "serve"]
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+volumes:
+  models:
+  data:
+  logs:
+
